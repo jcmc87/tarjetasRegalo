@@ -65,8 +65,10 @@ button{font:inherit;cursor:pointer}
 <div id="login">
   <div class="etq">Florisol</div>
   <h1 style="color:var(--sobre-verde-t)">Administrador</h1>
-  <input type="password" id="pin" placeholder="Clave de acceso" autocomplete="current-password">
-  <button class="btn" id="entrar">Entrar</button>
+  <form id="f-login" style="display:contents">
+    <input type="password" id="pin" placeholder="Clave de acceso" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+    <button class="btn" id="entrar" type="submit">Entrar</button>
+  </form>
   <div id="err" style="font-size:.8rem;opacity:.8"></div>
 </div>
 
@@ -157,9 +159,15 @@ const esc = t => String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">"
 let tema = "romance", ultimo = null;
 
 /* acceso */
-function entrar(){ if($("#pin").value===ADMIN_PIN){ sessionStorage.adm="1"; $("#login").remove() } else $("#err").textContent="Clave incorrecta" }
-if(sessionStorage.adm==="1") $("#login").remove();
-$("#entrar").onclick = entrar; $("#pin").onkeydown = e=>{ if(e.key==="Enter") entrar() };
+const guardar = (k,v)=>{ try{ sessionStorage.setItem(k,v) }catch(e){} };
+const leer = k=>{ try{ return sessionStorage.getItem(k) }catch(e){ return null } };
+function abrirPanel(){ const l=$("#login"); if(l) l.remove() }
+$("#f-login").addEventListener("submit", e=>{
+  e.preventDefault();
+  if($("#pin").value.trim().toLowerCase()===ADMIN_PIN.toLowerCase()){ guardar("adm","1"); abrirPanel() }
+  else $("#err").textContent="Clave incorrecta";
+});
+if(leer("adm")==="1") abrirPanel();
 
 /* temas */
 function pintarTemas(){
@@ -202,6 +210,7 @@ async function codificar(obj){
 }
 
 function qrDe(texto){
+  if(typeof qrcode==="undefined"){ alert("No se pudo cargar la librería de QR (revisa tu conexión a internet)."); return null }
   for(const nivel of ["M","L"]){ try{ const q=qrcode(0,nivel); q.addData(texto,"Byte"); q.make(); return q }catch(e){} }
   return null;
 }
@@ -219,7 +228,7 @@ async function generar(){
   const base=$("#base").value.trim().replace(/\/?$/,"/");
   const url = base+"index.html#d="+await codificar(datos);
   const q=qrDe(url);
-  if(!q) return alert("Demasiados datos para un QR. Reduce el texto o el número de fotos, o usa URLs más cortas.");
+  if(!q) return typeof qrcode==="undefined"?0:alert("Demasiados datos para un QR. Reduce el texto o el número de fotos, o usa URLs más cortas.");
   ultimo={url,q,dest};
   $("#qrbox").innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});
   $("#qrprint").innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});
