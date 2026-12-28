@@ -295,7 +295,7 @@ const esc = t => String(t ?? "").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;","
   /* ---- Música ---- */
   const audio = $("#audio"), bm = $("#musica");
   const cn = D.cancion || {};
-  if(cn.url){ audio.src = cn.url; audio.volume = D.volumen ?? .6; } else bm.remove();
+  if(cn.url){ audio.src = cn.url; audio.volume = D.volumen ?? .6; } else bm.style.display = "none";
   $("#m-tit").textContent = [cn.titulo, cn.artista].filter(Boolean).join(" · ");
   audio.addEventListener("play", () => bm.classList.add("suena"));
   audio.addEventListener("pause", () => bm.classList.remove("suena"));
