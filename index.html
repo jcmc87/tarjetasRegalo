@@ -212,7 +212,7 @@ body.abierto #musica{opacity:1;pointer-events:auto}
 </button>
 <audio id="audio" loop preload="auto"></audio>
 
-<script src="comun.js"></script>
+<script src="comun.js?v=3"></script>
 <script>
 /* =====================================================================
    Esta página lee los datos del enlace que genera admin.html (…index.html#d=…).
@@ -239,10 +239,24 @@ const $ = s => document.querySelector(s);
 const esc = t => String(t ?? "").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 (async function(){
+  /* El toque de bienvenida inicia la música (requisito de los navegadores móviles).
+     Se registra lo primero para que funcione aunque falle cualquier otra cosa. */
+  $("#tocar").addEventListener("click", () => {
+    const a = $("#audio"); try{ if(a.getAttribute("src")) a.play().catch(()=>{}); }catch(e){}
+    $("#bienvenida").classList.add("fuera");
+    document.body.classList.remove("bloqueado"); document.body.classList.add("abierto");
+    window.scrollTo(0,0);
+  });
+
   /* ---- Datos: del enlace o DEMO ---- */
   let D = DEMO;
   const m = location.hash.match(/[#&]d=([^&]+)/);
   if(m){ try{ D = await decodificarDatos(m[1]); }catch(e){ console.warn("Datos inválidos", e); } }
+  /* Compatibilidad con enlaces creados con la versión anterior del panel */
+  if(D.mensaje && !D.carta) D.carta = D.mensaje;
+  if(D.cancion && D.cancion.archivoAudioUrl && !D.cancion.url) D.cancion.url = D.cancion.archivoAudioUrl;
+  if(D.cierre && !D.pieFinal) D.pieFinal = D.cierre;
+  if(D.fechaEspecial && !D.fechaContador){ /* formato antiguo: sin contador */ }
   const T = TEMAS[D.tema] || TEMAS.aniversario, t = T.t, c = T.c, f = T.f;
 
   /* ---- Tema: colores y fuentes ---- */
@@ -300,14 +314,6 @@ const esc = t => String(t ?? "").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;","
   audio.addEventListener("play", () => bm.classList.add("suena"));
   audio.addEventListener("pause", () => bm.classList.remove("suena"));
   bm.addEventListener("click", () => audio.paused ? audio.play().catch(()=>{}) : audio.pause());
-
-  /* El toque de bienvenida inicia la música (requisito de los navegadores móviles) */
-  $("#tocar").addEventListener("click", () => {
-    if(cn.url) audio.play().catch(()=>{});
-    $("#bienvenida").classList.add("fuera");
-    document.body.classList.remove("bloqueado"); document.body.classList.add("abierto");
-    window.scrollTo(0,0);
-  });
 
   /* ---- Contador (hacia adelante si la fecha pasó; cuenta regresiva si es futura) ---- */
   function parseFecha(s){
