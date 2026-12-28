@@ -212,7 +212,7 @@ body.abierto #musica{opacity:1;pointer-events:auto}
 </button>
 <audio id="audio" loop preload="auto"></audio>
 
-<script src="comun.js?v=3"></script>
+<script src="comun.js?v=4"></script>
 <script>
 /* =====================================================================
    Esta página lee los datos del enlace que genera admin.html (…index.html#d=…).
@@ -277,7 +277,9 @@ const esc = t => String(t ?? "").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;","
   $("#b-etq").textContent = t.etqBienvenida; $("#b-nombres").innerHTML = nom;
   $("#b-de").textContent = (!T.pareja && D.remitente) ? `De parte de ${D.remitente}` : "";
   $("#tocar").textContent = t.boton;
-  $("#p-etq").textContent = t.etqPortada;
+  const ep = (D.etqPortada !== undefined ? D.etqPortada : (t.etqPortada || "")).trim();
+  if(ep){ $("#p-etq").textContent = ep.startsWith("—") ? ep : `— ${ep}`; }
+  else { $("#p-etq").style.display = "none"; }
   $("#p-nombres").innerHTML = nom.replace("<span>"," <span>").replace("</span>","</span> ");
   $("#p-sub").textContent = t.subPortada;
   $("#k-etq").textContent = t.etqCarta; $("#k-tit").textContent = D.tituloCarta || t.tituloCarta;

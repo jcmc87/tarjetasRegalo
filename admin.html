@@ -77,9 +77,9 @@ button{font:inherit;cursor:pointer}
 <div class="wrap">
   <div class="etq">— Panel interno</div>
   <h1>Crear tarjeta de regalo</h1>
-  <p class="sub">1. Elige la celebración · 2. Llena los datos · 3. Genera el enlace y el QR.</p>
+  <p class="sub">1. Elige el tema · 2. Llena los datos · 3. Genera el enlace y el QR.</p>
 
-  <fieldset><legend>1 · Celebración</legend>
+  <fieldset><legend>1 · Tema</legend>
     <div class="temas" id="temas"></div>
     <p class="nota" id="tema-desc"></p>
   </fieldset>
@@ -89,6 +89,8 @@ button{font:inherit;cursor:pointer}
       <div><label id="l-rem">Quién envía</label><input id="rem" placeholder="Tu nombre"></div>
       <div><label id="l-dest">Quién recibe</label><input id="dest" placeholder="Nombre de quien recibe"></div>
     </div>
+    <label>Título arriba del nombre (opcional — déjalo vacío si no quieres título)</label>
+    <input id="etqp" placeholder="Sin título (opcional: ej. Nuestro aniversario)">
     <label>Fecha y hora para el contador (opcional)</label>
     <input type="datetime-local" id="fecha">
     <p class="nota">Si la fecha ya pasó, cuenta el tiempo transcurrido. Si es futura, hace cuenta regresiva. Vacío = sin contador.</p>
@@ -166,13 +168,13 @@ button{font:inherit;cursor:pointer}
   <p>Escanea con la cámara de tu celular</p>
 </div>
 
-<script src="comun.js?v=3"></script>
+<script src="comun.js?v=4"></script>
 <script>
 /* Clave del panel. Cámbiala antes de usarlo en serio (es una protección básica, visible en el código). */
 const ADMIN_PIN = "florisol2026";
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-let tema = "aniversario", ultimo = null;
+let tema = "aniversario", ultimo = null, etqpAuto = true;
 
 /* ---- Acceso ---- */
 const guardar = (k,v)=>{ try{ sessionStorage.setItem(k,v) }catch(e){} };
@@ -205,8 +207,12 @@ function aplicarTema(){
   $("#firma").placeholder = T.t.firma;
   $("#frase").placeholder = T.t.fraseFinal;
   $("#pie").placeholder = T.t.pieFinal;
+  const defEp = (T.t.etqPortada || "").replace(/^—\s*/,"");
+  if(etqpAuto) $("#etqp").value = defEp;
+  $("#etqp").placeholder = defEp || "Sin título (opcional: ej. Nuestro aniversario)";
   pintarTemas();
 }
+$("#etqp").addEventListener("input", () => { etqpAuto = false; });
 $("#temas").addEventListener("click", e=>{ const b=e.target.closest(".tema"); if(!b) return; tema=b.dataset.id; aplicarTema(); });
 aplicarTema();
 
@@ -223,6 +229,8 @@ function recolectar(){
     fotoFinal:$("#ffinal").value.trim(),
     cancion:{url:$("#c-url").value.trim(), titulo:$("#c-tit").value.trim(), artista:$("#c-art").value.trim()}
   };
+  const ep = $("#etqp").value.trim(), defEp = (TEMAS[tema].t.etqPortada || "").replace(/^—\s*/,"");
+  if(ep !== defEp) d.etqPortada = ep;
   [["fraseContador","#fcont"],["tituloCarta","#tcarta"],["firma","#firma"],["fraseFinal","#frase"],["pieFinal","#pie"],["detalle","#det"],["detalleNota","#det-n"]]
     .forEach(([k,s])=>{ const v=$(s).value.trim(); if(v) d[k]=v; });
   return d;
@@ -230,6 +238,8 @@ function recolectar(){
 /* ---- Llenar el formulario desde datos ---- */
 function llenar(d){
   if(TEMAS[d.tema]){ tema = d.tema; aplicarTema(); }
+  if(d.etqPortada !== undefined){ $("#etqp").value = d.etqPortada.replace(/^—\s*/,""); etqpAuto = false; }
+  else { etqpAuto = true; $("#etqp").value = (TEMAS[tema].t.etqPortada || "").replace(/^—\s*/,""); }
   $("#rem").value=d.remitente||""; $("#dest").value=d.destinatario||""; $("#fecha").value=(d.fechaContador||"").slice(0,16);
   $("#fcont").value=d.fraseContador||""; $("#tcarta").value=d.tituloCarta||""; $("#carta").value=(d.carta||[]).join("\n\n"); $("#firma").value=d.firma||"";
   const urls=$$(".fu"), pies=$$(".fp"); urls.forEach((u,i)=>{ u.value=d.fotos?.[i]?.src||""; pies[i].value=d.fotos?.[i]?.pie||""; });

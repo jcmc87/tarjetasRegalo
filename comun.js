@@ -79,11 +79,11 @@ const TEMAS = {
     f: { serif:"DM Serif Display", display:"DM Serif Display", displayStyle:"italic", displayEscala:.95, carta:1.2,
          google:"family=DM+Serif+Display:ital@0;1" },
     part: { n:20, tipos:[["margarita","#F2C230"],["margarita","#F7DD72"],["petalo","#F7DD72"],["destello","#F2C230"]] },
-    t: { etqBienvenida:"— Un ramo para ti", boton:"Toca para recibir tus flores", etqPortada:"— Día de las flores amarillas",
+    t: { etqBienvenida:"— Un ramo para ti", boton:"Toca para recibir tus flores", etqPortada:"",
          subPortada:"Un poco de sol para alegrar tu día.", etqContador:"— Tiempo de florecer",
          fraseContador:"Floreciendo juntos desde…", fraseCuenta:"Falta poco para el sol…",
          etqCarta:"— Con cariño", tituloCarta:"Unas palabras con sol", etqFinal:"— Eres luz", fraseFinal:"Contigo siempre sale el sol",
-         pieFinal:"Felices flores amarillas", firma:"Con cariño" }
+         pieFinal:"Con todo mi cariño", firma:"Con cariño" }
   },
 
   novia: {
