@@ -1,0 +1,50 @@
+/* ============ TEMAS ============
+   --crema: fondo papel · --verde-a/--verde-b: superficie oscura (portada, pase)
+   --acento: detalles · --texto / --texto-2 / --borde · --sobre-verde-t/p: texto sobre superficie oscura */
+
+/* Predeterminado: romántico (rosa empolvado, burdeos y oro rosa) */
+:root, [data-tema="romance"]{
+  --crema:#FBF3EF; --verde-a:#6B1F36; --verde-b:#93405A; --acento:#C99A78;
+  --texto:#2B1A1F; --texto-2:#7A5C63; --borde:#E8D5D1;
+  --sobre-verde-t:#FFF5F1; --sobre-verde-p:#F0D9DA;
+}
+[data-tema="san-valentin"]{            /* 14 de febrero */
+  --crema:#FAEFEE; --verde-a:#7A1426; --verde-b:#B02A41; --acento:#E3B07E;
+  --texto:#2A1417; --texto-2:#7C555A; --borde:#EBCFCF;
+  --sobre-verde-t:#FFF3F0; --sobre-verde-p:#F6D6D6;
+}
+[data-tema="dia-de-la-madre"]{         /* Día de la madre */
+  --crema:#FCF4EE; --verde-a:#8A4A5E; --verde-b:#B87A8A; --acento:#D8A56A;
+  --texto:#2E1D22; --texto-2:#80626A; --borde:#EBD9D2;
+  --sobre-verde-t:#FFF6F2; --sobre-verde-p:#F3DEDF;
+}
+[data-tema="flores-amarillas"]{        /* Día de las flores amarillas */
+  --crema:#FBF6E2; --verde-a:#4F4210; --verde-b:#7D6A16; --acento:#E5B521;
+  --texto:#2A2510; --texto-2:#716A47; --borde:#E8DFB6;
+  --sobre-verde-t:#FFF9E0; --sobre-verde-p:#EDE5BA;
+}
+[data-tema="dia-de-la-novia"]{         /* Día de la novia */
+  --crema:#FBF8F3; --verde-a:#5E4A57; --verde-b:#85707F; --acento:#C9B07E;
+  --texto:#29232A; --texto-2:#7A6E78; --borde:#E6DFD6;
+  --sobre-verde-t:#FFFAF4; --sobre-verde-p:#E8DEE3;
+}
+[data-tema="florisol"]{                /* Identidad Florisol (verde bosque) */
+  --crema:#F3EFE6; --verde-a:#2E4734; --verde-b:#46593C; --acento:#C4A259;
+  --texto:#222923; --texto-2:#5A625B; --borde:#D5CFC2;
+  --sobre-verde-t:#F5F2EB; --sobre-verde-p:#D7DFD8;
+}
+[data-tema="editorial-nocturno"]{
+  --crema:#141414; --verde-a:#0B0B0B; --verde-b:#1D1B17; --acento:#D9C08A;
+  --texto:#ECE7DB; --texto-2:#9A968B; --borde:#2D2B27;
+  --sobre-verde-t:#F3EEE2; --sobre-verde-p:#C9C4B8;
+}
+[data-tema="terracota-suave"]{
+  --crema:#EFE5D3; --verde-a:#8A4B33; --verde-b:#A86445; --acento:#E3C9A0;
+  --texto:#2E221B; --texto-2:#6E5C50; --borde:#D8C8AE;
+  --sobre-verde-t:#FBF3E6; --sobre-verde-p:#EBD9C3;
+}
+[data-tema="papel-tinta"]{
+  --crema:#F7F3E8; --verde-a:#1A1A1A; --verde-b:#33322F; --acento:#8C7B55;
+  --texto:#171717; --texto-2:#5C5A55; --borde:#D9D3C2;
+  --sobre-verde-t:#F7F3E8; --sobre-verde-p:#D2CEC3;
+}

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Florisol · Administrador de tarjetas</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="temas.css">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--crema);color:var(--texto);font-family:'Inter',system-ui,sans-serif;line-height:1.5;transition:background .4s}
+.wrap{max-width:760px;margin:0 auto;padding:2rem 1.25rem 5rem}
+.etq{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--acento);font-weight:500}
+h1{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:2.4rem;margin:.3rem 0 .4rem}
+h2{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:1.5rem}
+.sub{color:var(--texto-2);font-size:.9rem;margin-bottom:2rem}
+fieldset{border:0;border-top:1px solid var(--borde);padding:1.25rem 0 1.5rem}
+legend{padding-right:.8rem;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.4rem}
+label{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--texto-2);margin:.9rem 0 .3rem}
+input,select,textarea{width:100%;font:inherit;font-size:.95rem;color:var(--texto);background:transparent;border:0;border-bottom:1px solid var(--borde);padding:.5rem 0;border-radius:0;outline:0}
+select{background:var(--crema)}
+textarea{border:1px solid var(--borde);padding:.7rem;min-height:150px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--acento)}
+.fila{display:grid;gap:.9rem}
+@media(min-width:600px){.fila.dos{grid-template-columns:1fr 1fr}}
+.foto-row{display:grid;grid-template-columns:2fr 1.3fr .8fr auto;gap:.6rem;align-items:end;border-bottom:1px dotted var(--borde);padding-bottom:.4rem}
+.foto-row input{font-size:.85rem}
+@media(max-width:600px){.foto-row{grid-template-columns:1fr 1fr}.foto-row input:first-child{grid-column:1/-1}}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--texto);background:transparent;color:var(--texto);padding:.8rem 1.2rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;transition:.25s}
+.btn:hover{background:var(--texto);color:var(--crema)}
+.btn.pri{background:var(--verde-a);border-color:var(--verde-a);color:var(--sobre-verde-t)}
+.btn.pri:hover{background:var(--verde-b)}
+.mini{background:none;border:0;color:var(--texto-2);text-decoration:underline;text-underline-offset:4px;font-size:.8rem;padding:.4rem 0}
+.acciones{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+.temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.6rem;margin-top:.5rem}
+.tema{border:1px solid var(--borde);padding:.5rem;text-align:left;background:transparent;color:var(--texto);font-size:.78rem}
+.tema.on{border-color:var(--acento);outline:1px solid var(--acento)}
+.tema i{display:flex;height:22px;margin-bottom:.4rem}.tema i b{flex:1}
+#resultado{display:none;border:1px solid var(--borde);padding:1.5rem;margin-top:1rem}
+#resultado.on{display:block}
+#qrbox{width:240px;max-width:100%;margin:1rem 0;background:#fff;padding:10px}
+#qrbox svg{display:block;width:100%;height:auto}
+#link{font-family:'JetBrains Mono',monospace;font-size:.7rem;word-break:break-all;color:var(--texto-2);border:1px dashed var(--borde);padding:.6rem;max-height:90px;overflow:auto}
+.aviso{font-size:.8rem;color:var(--texto-2);margin-top:.6rem}
+#login{position:fixed;inset:0;background:var(--verde-a);color:var(--sobre-verde-t);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;z-index:10;padding:2rem;text-align:center}
+#login input{max-width:260px;text-align:center;color:var(--sobre-verde-t);border-color:var(--acento)}
+#login .btn{color:var(--sobre-verde-t);border-color:var(--acento)}
+#hoja{display:none}
+@media print{
+  body *{visibility:hidden}
+  #hoja,#hoja *{visibility:visible}
+  #hoja{display:flex;position:absolute;inset:0;flex-direction:column;align-items:center;justify-content:center;gap:10mm;background:#fff;color:#222;text-align:center}
+  #hoja .marca{font-family:'Cormorant Garamond',serif;font-size:14pt;letter-spacing:.3em;text-transform:uppercase}
+  #hoja h3{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:30pt}
+  #hoja #qrprint{width:70mm}#hoja #qrprint svg{width:100%;height:auto}
+  #hoja p{font-size:9pt;letter-spacing:.2em;text-transform:uppercase}
+}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <div class="etq">Florisol</div>
+  <h1 style="color:var(--sobre-verde-t)">Administrador</h1>
+  <input type="password" id="pin" placeholder="Clave de acceso" autocomplete="current-password">
+  <button class="btn" id="entrar">Entrar</button>
+  <div id="err" style="font-size:.8rem;opacity:.8"></div>
+</div>
+
+<div class="wrap">
+  <div class="etq">— Florisol · Panel interno</div>
+  <h1>Crear tarjeta de regalo</h1>
+  <p class="sub">Completa los datos, elige la celebración y genera el enlace y el código QR para imprimir.</p>
+
+  <fieldset><legend>Celebración y paleta</legend>
+    <div class="temas" id="temas"></div>
+  </fieldset>
+
+  <fieldset><legend>Datos</legend>
+    <div class="fila dos">
+      <div><label>Ocasión</label><input id="ocasion" placeholder="Cumpleaños, Aniversario…"></div>
+      <div><label>Fecha especial</label><input id="fecha" placeholder="14 de Febrero, 2026"></div>
+      <div><label>Destinatario (quien recibe)</label><input id="dest"></div>
+      <div><label>Remitente (quien envía)</label><input id="rem"></div>
+    </div>
+    <label>Mensaje (separa los párrafos con una línea en blanco)</label>
+    <textarea id="mensaje"></textarea>
+    <label>Frase de cierre</label><input id="cierre" placeholder="Gracias por ser parte de cada primavera.">
+  </fieldset>
+
+  <fieldset><legend>Fotografías</legend>
+    <p class="aviso" style="margin:0 0 .6rem">Usa enlaces públicos a las imágenes (o rutas como <code>img/foto.jpg</code> si las subes al repositorio). Recomendado: 3 a 9 fotos.</p>
+    <div id="fotos"></div>
+    <button class="mini" id="addFoto" type="button">+ Agregar foto</button>
+  </fieldset>
+
+  <fieldset><legend>Canción</legend>
+    <div class="fila dos">
+      <div><label>Título</label><input id="c-tit"></div>
+      <div><label>Artista</label><input id="c-art"></div>
+    </div>
+    <label>URL del archivo de audio (mp3)</label><input id="c-url" placeholder="https://…/cancion.mp3">
+  </fieldset>
+
+  <fieldset><legend>Detalle adicional (opcional)</legend>
+    <label>Texto (ej. vale por una cena). Vacío = no se muestra</label><input id="det">
+    <label>Nota pequeña del pase</label><input id="det-n" placeholder="Válido todo el año">
+  </fieldset>
+
+  <fieldset><legend>Publicación</legend>
+    <label>Dirección de la tarjeta (tu sitio publicado)</label><input id="base">
+    <p class="aviso">Es la URL pública donde está <code>index.html</code>, por ejemplo <code>https://regalo-persona-favorita.onrender.com/</code>.</p>
+  </fieldset>
+
+  <div class="acciones">
+    <button class="btn pri" id="gen">Generar QR</button>
+    <button class="btn" id="ejemplo" type="button">Cargar ejemplo</button>
+    <button class="btn" id="limpiar" type="button">Limpiar</button>
+  </div>
+
+  <div id="resultado">
+    <h2>Tu tarjeta está lista</h2>
+    <div id="qrbox"></div>
+    <div id="link"></div>
+    <p class="aviso" id="info"></p>
+    <div class="acciones">
+      <button class="btn" id="png">Descargar PNG</button>
+      <button class="btn" id="svg">Descargar SVG</button>
+      <button class="btn" id="imprimir">Imprimir</button>
+      <button class="btn" id="copiar">Copiar enlace</button>
+      <button class="btn" id="abrir">Vista previa</button>
+    </div>
+  </div>
+</div>
+
+<div id="hoja">
+  <div class="marca">Florisol</div>
+  <h3 id="h-nombre"></h3>
+  <div id="qrprint"></div>
+  <p>Escanea con la cámara de tu celular</p>
+</div>
+
+<script>
+/* Clave del panel. Cámbiala antes de publicar. (Protección básica del lado del cliente) */
+const ADMIN_PIN = "florisol2026";
+
+const TEMAS = [
+  ["romance","Romántico (predeterminado)"],["san-valentin","14 de febrero"],["dia-de-la-madre","Día de la madre"],
+  ["flores-amarillas","Flores amarillas"],["dia-de-la-novia","Día de la novia"],["florisol","Florisol verde"],
+  ["editorial-nocturno","Editorial nocturno"],["terracota-suave","Terracota suave"],["papel-tinta","Papel y tinta"]
+];
+const $ = s => document.querySelector(s);
+const esc = t => String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let tema = "romance", ultimo = null;
+
+/* acceso */
+function entrar(){ if($("#pin").value===ADMIN_PIN){ sessionStorage.adm="1"; $("#login").remove() } else $("#err").textContent="Clave incorrecta" }
+if(sessionStorage.adm==="1") $("#login").remove();
+$("#entrar").onclick = entrar; $("#pin").onkeydown = e=>{ if(e.key==="Enter") entrar() };
+
+/* temas */
+function pintarTemas(){
+  $("#temas").innerHTML = TEMAS.map(([id,n])=>`<button type="button" class="tema ${id===tema?"on":""}" data-id="${id}" data-tema="${id}"><i><b style="background:var(--verde-a)"></b><b style="background:var(--verde-b)"></b><b style="background:var(--acento)"></b><b style="background:var(--crema);border:1px solid var(--borde)"></b></i>${n}</button>`).join("");
+}
+$("#temas").onclick = e=>{ const b=e.target.closest(".tema"); if(!b) return; tema=b.dataset.id; document.documentElement.dataset.tema=tema; pintarTemas() };
+document.documentElement.dataset.tema = tema; pintarTemas();
+
+/* fotos */
+function filaFoto(f={}){
+  const d=document.createElement("div"); d.className="foto-row";
+  d.innerHTML=`<input placeholder="URL de la foto" value="${esc(f.url)}"><input placeholder="Pie de foto" value="${esc(f.pieDeFoto)}"><input placeholder="Fecha" value="${esc(f.fecha)}"><button class="mini" type="button">Quitar</button>`;
+  d.querySelector("button").onclick=()=>d.remove(); $("#fotos").appendChild(d);
+}
+$("#addFoto").onclick=()=>filaFoto();
+
+$("#base").value = new URL("index.html", location.href).href.replace(/index\.html$/,"");
+
+function ejemplo(){
+  $("#ocasion").value="Cumpleaños"; $("#fecha").value="14 de Febrero, 2026"; $("#dest").value="Valentina"; $("#rem").value="Tu persona favorita";
+  $("#mensaje").value="Hay flores que no necesitan temporada: florecen contigo cerca.\n\nGracias por la risa fácil y las conversaciones largas.\n\nQue este año te encuentre rodeada de luz.";
+  $("#cierre").value="Gracias por ser parte de cada primavera.";
+  $("#c-tit").value="Tarde de prueba"; $("#c-art").value="SoundHelix"; $("#c-url").value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3";
+  $("#det").value="Vale por una cena a la luz de las velas."; $("#det-n").value="Válido todo el año";
+  $("#fotos").innerHTML="";
+  [["img/photo-1.png","Primer capítulo","03.2025"],["img/photo-2.jpg","Una tarde cualquiera","05.2025"],["img/photo-3.jpg","Luz de domingo","06.2025"]].forEach(([url,pieDeFoto,fecha])=>filaFoto({url,pieDeFoto,fecha}));
+}
+function limpiar(){ document.querySelectorAll("input:not(#pin):not(#base),textarea").forEach(i=>i.value=""); $("#fotos").innerHTML=""; filaFoto(); $("#resultado").classList.remove("on") }
+$("#ejemplo").onclick=ejemplo; $("#limpiar").onclick=limpiar; filaFoto();
+
+/* codificación (JSON → deflate → base64url) */
+const b64u = u8 => btoa(String.fromCharCode(...u8)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+async function codificar(obj){
+  const raw = new TextEncoder().encode(JSON.stringify(obj));
+  if(window.CompressionStream){
+    const z = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer());
+    return "z."+b64u(z);
+  }
+  return "r."+b64u(raw);
+}
+
+function qrDe(texto){
+  for(const nivel of ["M","L"]){ try{ const q=qrcode(0,nivel); q.addData(texto,"Byte"); q.make(); return q }catch(e){} }
+  return null;
+}
+
+async function generar(){
+  const dest=$("#dest").value.trim();
+  if(!dest||!$("#mensaje").value.trim()) return alert("Falta al menos el destinatario y el mensaje.");
+  const fotos=[...document.querySelectorAll(".foto-row")].map(r=>{const i=r.querySelectorAll("input");return{url:i[0].value.trim(),pieDeFoto:i[1].value.trim(),fecha:i[2].value.trim()}}).filter(f=>f.url);
+  const datos={
+    ocasion:$("#ocasion").value.trim(), destinatario:dest, remitente:$("#rem").value.trim(), fechaEspecial:$("#fecha").value.trim(),
+    mensaje:$("#mensaje").value.split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean), fotos,
+    cancion:{titulo:$("#c-tit").value.trim(),artista:$("#c-art").value.trim(),archivoAudioUrl:$("#c-url").value.trim()},
+    tema, detalleAdicional:$("#det").value.trim(), detalleNota:$("#det-n").value.trim(), cierre:$("#cierre").value.trim()
+  };
+  const base=$("#base").value.trim().replace(/\/?$/,"/");
+  const url = base+"index.html#d="+await codificar(datos);
+  const q=qrDe(url);
+  if(!q) return alert("Demasiados datos para un QR. Reduce el texto o el número de fotos, o usa URLs más cortas.");
+  ultimo={url,q,dest};
+  $("#qrbox").innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});
+  $("#qrprint").innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});
+  $("#h-nombre").textContent="Para "+dest;
+  $("#link").textContent=url;
+  const n=url.length;
+  $("#info").textContent=`Enlace de ${n} caracteres · ${n>1800?"QR muy denso: imprímelo grande (mín. 4 cm) o acorta el contenido.":"densidad adecuada para imprimir."}`;
+  $("#resultado").classList.add("on"); $("#resultado").scrollIntoView({behavior:"smooth"});
+}
+$("#gen").onclick=generar;
+
+/* descargas */
+function bajar(href,nombre){ const a=document.createElement("a"); a.href=href; a.download=nombre; a.click() }
+const slug=()=>"florisol-"+(ultimo.dest||"tarjeta").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-");
+$("#png").onclick=()=>{ if(!ultimo) return;
+  const q=ultimo.q,n=q.getModuleCount(),m=4,px=Math.max(8,Math.ceil(1400/(n+2*m))),c=document.createElement("canvas"); c.width=c.height=(n+2*m)*px;
+  const x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,c.width,c.height); x.fillStyle="#000";
+  for(let r=0;r<n;r++)for(let k=0;k<n;k++) if(q.isDark(r,k)) x.fillRect((k+m)*px,(r+m)*px,px,px);
+  bajar(c.toDataURL("image/png"),slug()+".png") };
+$("#svg").onclick=()=>{ if(!ultimo) return; const s=ultimo.q.createSvgTag({cellSize:10,margin:40}); bajar(URL.createObjectURL(new Blob([s],{type:"image/svg+xml"})),slug()+".svg") };
+$("#imprimir").onclick=()=>window.print();
+$("#copiar").onclick=async()=>{ await navigator.clipboard.writeText(ultimo.url); $("#copiar").textContent="¡Copiado!"; setTimeout(()=>$("#copiar").textContent="Copiar enlace",1500) };
+$("#abrir").onclick=()=>window.open(ultimo.url,"_blank");
+</script>
+</body>
+</html>

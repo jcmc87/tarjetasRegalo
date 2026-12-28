@@ -3,31 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2E4734">
+<meta name="theme-color" content="#6B1F36">
 <title>Florisol · Tarjeta de regalo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="temas.css">
 <style>
-/* ============ TEMAS ============ */
-:root, [data-tema="florisol"]{
-  --crema:#F3EFE6; --verde-a:#2E4734; --verde-b:#46593C; --acento:#C4A259;
-  --texto:#222923; --texto-2:#5A625B; --borde:#D5CFC2;
-  --sobre-verde-t:#F5F2EB; --sobre-verde-p:#D7DFD8;
-}
-[data-tema="editorial-nocturno"]{
-  --crema:#141414; --verde-a:#0B0B0B; --verde-b:#1D1B17; --acento:#D9C08A; --texto:#ECE7DB; --texto-2:#9A968B; --borde:#2D2B27;
-  --sobre-verde-t:#F3EEE2; --sobre-verde-p:#C9C4B8;
-}
-[data-tema="terracota-suave"]{
-  --crema:#EFE5D3; --verde-a:#8A4B33; --verde-b:#A86445; --acento:#E3C9A0; --texto:#2E221B; --texto-2:#6E5C50; --borde:#D8C8AE;
-  --sobre-verde-t:#FBF3E6; --sobre-verde-p:#EBD9C3;
-}
-[data-tema="papel-tinta"]{
-  --crema:#F7F3E8; --verde-a:#1A1A1A; --verde-b:#33322F; --acento:#8C7B55; --texto:#171717; --texto-2:#5C5A55; --borde:#D9D3C2;
-  --sobre-verde-t:#F7F3E8; --sobre-verde-p:#D2CEC3;
-}
-
 /* ============ BASE ============ */
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -188,7 +170,7 @@ body.abierto #reproductor{transform:none}
 <div id="reproductor">
   <svg class="disco" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
     <circle cx="20" cy="20" r="18.5"/><circle cx="20" cy="20" r="13" opacity=".5"/><circle cx="20" cy="20" r="8" opacity=".5"/>
-    <circle cx="20" cy="20" r="5" fill="currentColor" stroke="none"/><circle cx="20" cy="20" r="1.2" fill="#F3EFE6" stroke="none"/>
+    <circle cx="20" cy="20" r="5" fill="currentColor" stroke="none"/><circle cx="20" cy="20" r="1.2" fill="var(--crema)" stroke="none"/>
     <path d="M20 1.5 A18.5 18.5 0 0 1 38.5 20" stroke-width="2"/>
   </svg>
   <div class="meta"><b id="m-titulo"></b><span id="m-artista"></span></div>
@@ -233,13 +215,26 @@ const CONFIG = {
     { url: "img/photo-9.png", pieDeFoto: "Hasta la próxima",      fecha: "01.2026" }
   ],
   cancion: { titulo: "Tarde de prueba", artista: "SoundHelix", archivoAudioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" },
-  tema: "florisol", // florisol | editorial-nocturno | terracota-suave | papel-tinta
+  tema: "romance", // romance | san-valentin | dia-de-la-madre | flores-amarillas | dia-de-la-novia | florisol | editorial-nocturno | terracota-suave | papel-tinta
   detalleAdicional: "Vale por una cena a la luz de las velas, en el lugar que tú elijas.",
   detalleNota: "Válido todo el año · Canjeable en cualquier momento", // opcional
   cierre: "Gracias por ser parte de cada primavera."
 };
 /* ====================================================== */
 
+/* Si la URL trae #d=..., esos datos (creados en admin.html) reemplazan a CONFIG */
+async function leerHash(){
+  const m = location.hash.match(/[#&]d=([^&]+)/); if(!m) return;
+  try{
+    let t = m[1].replace(/-/g,"+").replace(/_/g,"/"); const tipo = t[0]; t = t.slice(2);
+    const bin = Uint8Array.from(atob(t+"=".repeat((4-t.length%4)%4)), c=>c.charCodeAt(0));
+    let bytes = bin;
+    if(tipo==="z") bytes = new Uint8Array(await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+    Object.assign(CONFIG, JSON.parse(new TextDecoder().decode(bytes)));
+  }catch(e){ console.warn("No se pudieron leer los datos de la tarjeta", e); }
+}
+(async function(){
+await leerHash();
 const $ = s => document.querySelector(s);
 const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const MESES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
@@ -347,6 +342,7 @@ visor.addEventListener("touchend", e=>{ const d = e.changedTouches[0].clientX - 
 
 /* ---- Volver ---- */
 $("#volver").onclick = ()=>window.scrollTo({top:0,behavior:"smooth"});
+})();
 </script>
 </body>
 </html>
