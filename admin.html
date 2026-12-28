@@ -4,50 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Florisol · Administrador de tarjetas</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&family=JetBrains+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="temas.css">
+<title>Panel de administración · Tarjetas de regalo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <style>
+:root{--crema:#F8F0E6;--crema2:#EFE3D3;--tinta:#2B1519;--tinta2:#7A5A5F;--prim:#6B1426;--osc:#3A0A15;--oro:#C9A25F;--sobre:#FBEFE6;--borde:#E2D3C0}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--crema);color:var(--texto);font-family:'Inter',system-ui,sans-serif;line-height:1.5;transition:background .4s}
-.wrap{max-width:760px;margin:0 auto;padding:2rem 1.25rem 5rem}
-.etq{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--acento);font-weight:500}
-h1{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:2.4rem;margin:.3rem 0 .4rem}
+body{background:var(--crema);color:var(--tinta);font-family:'Inter',system-ui,sans-serif;font-weight:400;line-height:1.5;transition:background .4s}
+.wrap{max-width:780px;margin:0 auto;padding:2rem 1.25rem 6rem}
+.etq{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--oro);font-weight:500}
+h1{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:2.4rem;margin:.3rem 0 .4rem;color:var(--prim)}
 h2{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:1.5rem}
-.sub{color:var(--texto-2);font-size:.9rem;margin-bottom:2rem}
+.sub{color:var(--tinta2);font-size:.9rem;margin-bottom:1.5rem}
 fieldset{border:0;border-top:1px solid var(--borde);padding:1.25rem 0 1.5rem}
-legend{padding-right:.8rem;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.4rem}
-label{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--texto-2);margin:.9rem 0 .3rem}
-input,select,textarea{width:100%;font:inherit;font-size:.95rem;color:var(--texto);background:transparent;border:0;border-bottom:1px solid var(--borde);padding:.5rem 0;border-radius:0;outline:0}
-select{background:var(--crema)}
+legend{padding-right:.8rem;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.45rem}
+label{display:block;font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--tinta2);margin:.9rem 0 .3rem}
+input,select,textarea{width:100%;font:inherit;font-size:.95rem;color:var(--tinta);background:transparent;border:0;border-bottom:1px solid var(--borde);padding:.5rem 0;border-radius:0;outline:0}
 textarea{border:1px solid var(--borde);padding:.7rem;min-height:150px;resize:vertical}
-input:focus,select:focus,textarea:focus{border-color:var(--acento)}
+input:focus,textarea:focus{border-color:var(--oro)}
 .fila{display:grid;gap:.9rem}
 @media(min-width:600px){.fila.dos{grid-template-columns:1fr 1fr}}
-.foto-row{display:grid;grid-template-columns:2fr 1.3fr .8fr auto;gap:.6rem;align-items:end;border-bottom:1px dotted var(--borde);padding-bottom:.4rem}
-.foto-row input{font-size:.85rem}
-@media(max-width:600px){.foto-row{grid-template-columns:1fr 1fr}.foto-row input:first-child{grid-column:1/-1}}
+.par{display:grid;grid-template-columns:1.6fr 1fr;gap:.7rem}
+.nota{font-size:.78rem;color:var(--tinta2);margin-top:.4rem}
 button{font:inherit;cursor:pointer}
-.btn{border:1px solid var(--texto);background:transparent;color:var(--texto);padding:.8rem 1.2rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;transition:.25s}
-.btn:hover{background:var(--texto);color:var(--crema)}
-.btn.pri{background:var(--verde-a);border-color:var(--verde-a);color:var(--sobre-verde-t)}
-.btn.pri:hover{background:var(--verde-b)}
-.mini{background:none;border:0;color:var(--texto-2);text-decoration:underline;text-underline-offset:4px;font-size:.8rem;padding:.4rem 0}
+.btn{border:1px solid var(--tinta);background:transparent;color:var(--tinta);padding:.8rem 1.2rem;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;transition:.25s}
+.btn:hover{background:var(--tinta);color:var(--crema)}
+.btn.pri{background:var(--prim);border-color:var(--prim);color:var(--sobre)}
+.btn.pri:hover{background:var(--osc)}
+.mini{background:none;border:0;color:var(--tinta2);text-decoration:underline;text-underline-offset:4px;font-size:.8rem;padding:.4rem 0}
 .acciones{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
-.temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.6rem;margin-top:.5rem}
-.tema{border:1px solid var(--borde);padding:.5rem;text-align:left;background:transparent;color:var(--texto);font-size:.78rem}
-.tema.on{border-color:var(--acento);outline:1px solid var(--acento)}
-.tema i{display:flex;height:22px;margin-bottom:.4rem}.tema i b{flex:1}
-#resultado{display:none;border:1px solid var(--borde);padding:1.5rem;margin-top:1rem}
+/* selector de celebración */
+.temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.7rem}
+.tema{border:1px solid var(--borde);background:transparent;padding:.55rem;text-align:left;color:var(--tinta);transition:.25s}
+.tema.on{border-color:var(--prim);box-shadow:0 0 0 1px var(--prim)}
+.tema i{display:flex;height:34px;margin-bottom:.5rem}.tema i b{flex:1}
+.tema strong{display:block;font-size:.85rem;font-weight:500}
+.tema small{display:block;font-size:.68rem;color:var(--tinta2);line-height:1.3;margin-top:.15rem}
+#resultado{display:none;border:1px solid var(--borde);padding:1.5rem;margin-top:1.5rem;background:var(--crema2)}
 #resultado.on{display:block}
 #qrbox{width:240px;max-width:100%;margin:1rem 0;background:#fff;padding:10px}
 #qrbox svg{display:block;width:100%;height:auto}
-#link{font-family:'JetBrains Mono',monospace;font-size:.7rem;word-break:break-all;color:var(--texto-2);border:1px dashed var(--borde);padding:.6rem;max-height:90px;overflow:auto}
-.aviso{font-size:.8rem;color:var(--texto-2);margin-top:.6rem}
-#login{position:fixed;inset:0;background:var(--verde-a);color:var(--sobre-verde-t);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;z-index:10;padding:2rem;text-align:center}
-#login input{max-width:260px;text-align:center;color:var(--sobre-verde-t);border-color:var(--acento)}
-#login .btn{color:var(--sobre-verde-t);border-color:var(--acento)}
+#link{font-family:'JetBrains Mono',monospace;font-size:.68rem;word-break:break-all;color:var(--tinta2);border:1px dashed var(--borde);padding:.6rem;max-height:90px;overflow:auto;background:var(--crema)}
+#login{position:fixed;inset:0;background:#3A0A15;color:#FBEFE6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;z-index:10;padding:2rem;text-align:center}
+#login h1{color:#FBEFE6}
+#login input{max-width:260px;text-align:center;color:#FBEFE6;border-color:#C9A25F}
+#login .btn{color:#FBEFE6;border-color:#C9A25F}
+#login .btn:hover{background:#C9A25F;color:#3A0A15}
 #hoja{display:none}
 @media print{
   body *{visibility:hidden}
@@ -63,62 +65,76 @@ button{font:inherit;cursor:pointer}
 <body>
 
 <div id="login">
-  <div class="etq">Florisol</div>
-  <h1 style="color:var(--sobre-verde-t)">Administrador</h1>
+  <div class="etq" style="color:#C9A25F">Florisol</div>
+  <h1>Administrador</h1>
   <form id="f-login" style="display:contents">
     <input type="password" id="pin" placeholder="Clave de acceso" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
-    <button class="btn" id="entrar" type="submit">Entrar</button>
+    <button class="btn" type="submit">Entrar</button>
   </form>
   <div id="err" style="font-size:.8rem;opacity:.8"></div>
 </div>
 
 <div class="wrap">
-  <div class="etq">— Florisol · Panel interno</div>
+  <div class="etq">— Panel interno</div>
   <h1>Crear tarjeta de regalo</h1>
-  <p class="sub">Completa los datos, elige la celebración y genera el enlace y el código QR para imprimir.</p>
+  <p class="sub">1. Elige la celebración · 2. Llena los datos · 3. Genera el enlace y el QR.</p>
 
-  <fieldset><legend>Celebración y paleta</legend>
+  <fieldset><legend>1 · Celebración</legend>
     <div class="temas" id="temas"></div>
+    <p class="nota" id="tema-desc"></p>
   </fieldset>
 
-  <fieldset><legend>Datos</legend>
+  <fieldset><legend>2 · Datos</legend>
     <div class="fila dos">
-      <div><label>Ocasión</label><input id="ocasion" placeholder="Cumpleaños, Aniversario…"></div>
-      <div><label>Fecha especial</label><input id="fecha" placeholder="14 de Febrero, 2026"></div>
-      <div><label>Destinatario (quien recibe)</label><input id="dest"></div>
-      <div><label>Remitente (quien envía)</label><input id="rem"></div>
+      <div><label id="l-rem">Quién envía</label><input id="rem" placeholder="Tu nombre"></div>
+      <div><label id="l-dest">Quién recibe</label><input id="dest" placeholder="Nombre de quien recibe"></div>
     </div>
-    <label>Mensaje (separa los párrafos con una línea en blanco)</label>
-    <textarea id="mensaje"></textarea>
-    <label>Frase de cierre</label><input id="cierre" placeholder="Gracias por ser parte de cada primavera.">
+    <label>Fecha y hora para el contador (opcional)</label>
+    <input type="datetime-local" id="fecha">
+    <p class="nota">Si la fecha ya pasó, cuenta el tiempo transcurrido. Si es futura, hace cuenta regresiva. Vacío = sin contador.</p>
+    <label>Texto sobre el contador (opcional)</label><input id="fcont">
+
+    <label>Título de la carta (opcional)</label><input id="tcarta">
+    <label>Carta (una línea en blanco separa los párrafos)</label>
+    <textarea id="carta" placeholder="Escribe aquí el mensaje…"></textarea>
+    <div class="fila dos">
+      <div><label>Despedida (opcional)</label><input id="firma"></div>
+      <div></div>
+    </div>
   </fieldset>
 
   <fieldset><legend>Fotografías</legend>
-    <p class="aviso" style="margin:0 0 .6rem">Usa enlaces públicos a las imágenes (o rutas como <code>img/foto.jpg</code> si las subes al repositorio). Recomendado: 3 a 9 fotos.</p>
-    <div id="fotos"></div>
-    <button class="mini" id="addFoto" type="button">+ Agregar foto</button>
+    <p class="nota" style="margin:0 0 .6rem">Usa enlaces públicos a las imágenes, o rutas como <code>img/foto1.jpg</code> si subes los archivos al repositorio. Portada: hasta 3 fotos.</p>
+    <div class="par"><div><label>Foto de portada 1 (URL)</label><input class="fu"></div><div><label>Pie de foto</label><input class="fp"></div></div>
+    <div class="par"><div><label>Foto de portada 2 (URL)</label><input class="fu"></div><div><label>Pie de foto</label><input class="fp"></div></div>
+    <div class="par"><div><label>Foto de portada 3 (URL)</label><input class="fu"></div><div><label>Pie de foto</label><input class="fp"></div></div>
+    <label>Foto final especial (URL)</label><input id="ffinal">
+    <div class="fila dos">
+      <div><label>Frase final (opcional)</label><input id="frase"></div>
+      <div><label>Pie de cierre (opcional)</label><input id="pie"></div>
+    </div>
   </fieldset>
 
   <fieldset><legend>Canción</legend>
+    <label>URL del archivo mp3</label><input id="c-url" placeholder="https://…/cancion.mp3 o cancion.mp3">
     <div class="fila dos">
-      <div><label>Título</label><input id="c-tit"></div>
-      <div><label>Artista</label><input id="c-art"></div>
+      <div><label>Título (opcional)</label><input id="c-tit"></div>
+      <div><label>Artista (opcional)</label><input id="c-art"></div>
     </div>
-    <label>URL del archivo de audio (mp3)</label><input id="c-url" placeholder="https://…/cancion.mp3">
   </fieldset>
 
   <fieldset><legend>Detalle adicional (opcional)</legend>
     <label>Texto (ej. vale por una cena). Vacío = no se muestra</label><input id="det">
-    <label>Nota pequeña del pase</label><input id="det-n" placeholder="Válido todo el año">
+    <label>Nota pequeña</label><input id="det-n" placeholder="Válido todo el año">
   </fieldset>
 
-  <fieldset><legend>Publicación</legend>
-    <label>Dirección de la tarjeta (tu sitio publicado)</label><input id="base">
-    <p class="aviso">Es la URL pública donde está <code>index.html</code>, por ejemplo <code>https://regalo-persona-favorita.onrender.com/</code>.</p>
+  <fieldset><legend>3 · Publicación</legend>
+    <label>Dirección pública de la tarjeta</label><input id="base">
+    <p class="nota">Es la carpeta donde está publicado <code>index.html</code>. El QR apuntará ahí.</p>
   </fieldset>
 
   <div class="acciones">
-    <button class="btn pri" id="gen">Generar QR</button>
+    <button class="btn pri" id="gen">Generar enlace y QR</button>
     <button class="btn" id="ejemplo" type="button">Cargar ejemplo</button>
     <button class="btn" id="limpiar" type="button">Limpiar</button>
   </div>
@@ -127,7 +143,7 @@ button{font:inherit;cursor:pointer}
     <h2>Tu tarjeta está lista</h2>
     <div id="qrbox"></div>
     <div id="link"></div>
-    <p class="aviso" id="info"></p>
+    <p class="nota" id="info"></p>
     <div class="acciones">
       <button class="btn" id="png">Descargar PNG</button>
       <button class="btn" id="svg">Descargar SVG</button>
@@ -136,6 +152,11 @@ button{font:inherit;cursor:pointer}
       <button class="btn" id="abrir">Vista previa</button>
     </div>
   </div>
+
+  <fieldset style="margin-top:2.5rem"><legend>Editar una tarjeta existente</legend>
+    <label>Pega aquí el enlace de una tarjeta ya creada</label><input id="importar" placeholder="https://…/index.html#d=…">
+    <button class="mini" id="btnImportar" type="button">Cargar datos en el formulario</button>
+  </fieldset>
 </div>
 
 <div id="hoja">
@@ -145,110 +166,121 @@ button{font:inherit;cursor:pointer}
   <p>Escanea con la cámara de tu celular</p>
 </div>
 
+<script src="comun.js"></script>
 <script>
-/* Clave del panel. Cámbiala antes de publicar. (Protección básica del lado del cliente) */
+/* Clave del panel. Cámbiala antes de usarlo en serio (es una protección básica, visible en el código). */
 const ADMIN_PIN = "florisol2026";
 
-const TEMAS = [
-  ["romance","Romántico (predeterminado)"],["san-valentin","14 de febrero"],["dia-de-la-madre","Día de la madre"],
-  ["flores-amarillas","Flores amarillas"],["dia-de-la-novia","Día de la novia"],["florisol","Florisol verde"],
-  ["editorial-nocturno","Editorial nocturno"],["terracota-suave","Terracota suave"],["papel-tinta","Papel y tinta"]
-];
-const $ = s => document.querySelector(s);
-const esc = t => String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let tema = "romance", ultimo = null;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+let tema = "aniversario", ultimo = null;
 
-/* acceso */
+/* ---- Acceso ---- */
 const guardar = (k,v)=>{ try{ sessionStorage.setItem(k,v) }catch(e){} };
 const leer = k=>{ try{ return sessionStorage.getItem(k) }catch(e){ return null } };
-function abrirPanel(){ const l=$("#login"); if(l) l.remove() }
+const abrirPanel = ()=>{ const l=$("#login"); if(l) l.remove() };
 $("#f-login").addEventListener("submit", e=>{
   e.preventDefault();
-  if($("#pin").value.trim().toLowerCase()===ADMIN_PIN.toLowerCase()){ guardar("adm","1"); abrirPanel() }
-  else $("#err").textContent="Clave incorrecta";
+  if($("#pin").value.trim().toLowerCase()===ADMIN_PIN.toLowerCase()){ guardar("adm","1"); abrirPanel() } else $("#err").textContent="Clave incorrecta";
 });
 if(leer("adm")==="1") abrirPanel();
 
-/* temas */
+/* ---- Celebraciones ---- */
 function pintarTemas(){
-  $("#temas").innerHTML = TEMAS.map(([id,n])=>`<button type="button" class="tema ${id===tema?"on":""}" data-id="${id}" data-tema="${id}"><i><b style="background:var(--verde-a)"></b><b style="background:var(--verde-b)"></b><b style="background:var(--acento)"></b><b style="background:var(--crema);border:1px solid var(--borde)"></b></i>${n}</button>`).join("");
+  $("#temas").innerHTML = Object.entries(TEMAS).map(([id,T])=>`
+    <button type="button" class="tema ${id===tema?"on":""}" data-id="${id}">
+      <i><b style="background:${T.c.primario}"></b><b style="background:${T.c.oscuro}"></b><b style="background:${T.c.acento}"></b><b style="background:${T.c.crema};border:1px solid #ddd"></b></i>
+      <strong>${T.nombre}</strong><small>${T.desc}</small>
+    </button>`).join("");
 }
-$("#temas").onclick = e=>{ const b=e.target.closest(".tema"); if(!b) return; tema=b.dataset.id; document.documentElement.dataset.tema=tema; pintarTemas() };
-document.documentElement.dataset.tema = tema; pintarTemas();
-
-/* fotos */
-function filaFoto(f={}){
-  const d=document.createElement("div"); d.className="foto-row";
-  d.innerHTML=`<input placeholder="URL de la foto" value="${esc(f.url)}"><input placeholder="Pie de foto" value="${esc(f.pieDeFoto)}"><input placeholder="Fecha" value="${esc(f.fecha)}"><button class="mini" type="button">Quitar</button>`;
-  d.querySelector("button").onclick=()=>d.remove(); $("#fotos").appendChild(d);
+function aplicarTema(){
+  const T = TEMAS[tema], c = T.c, r = document.documentElement.style;
+  r.setProperty("--crema",c.crema); r.setProperty("--crema2",c.crema2); r.setProperty("--tinta",c.tinta); r.setProperty("--tinta2",c.tinta2);
+  r.setProperty("--prim",c.primario); r.setProperty("--osc",c.oscuro); r.setProperty("--oro",c.acento); r.setProperty("--sobre",c.sobre);
+  r.setProperty("--borde", `color-mix(in srgb,${c.tinta} 16%,${c.crema})`);
+  $("#tema-desc").textContent = `${T.nombre}: ${T.desc}.`;
+  $("#l-rem").textContent = T.pareja ? "Tu nombre (quien envía)" : "De parte de (quien envía)";
+  $("#l-dest").textContent = T.pareja ? "Nombre de tu pareja" : "Para (quien recibe)";
+  $("#fcont").placeholder = T.t.fraseContador;
+  $("#tcarta").placeholder = T.t.tituloCarta;
+  $("#firma").placeholder = T.t.firma;
+  $("#frase").placeholder = T.t.fraseFinal;
+  $("#pie").placeholder = T.t.pieFinal;
+  pintarTemas();
 }
-$("#addFoto").onclick=()=>filaFoto();
+$("#temas").addEventListener("click", e=>{ const b=e.target.closest(".tema"); if(!b) return; tema=b.dataset.id; aplicarTema(); });
+aplicarTema();
 
-$("#base").value = new URL("index.html", location.href).href.replace(/index\.html$/,"");
+$("#base").value = new URL("./", location.href).href;
 
-function ejemplo(){
-  $("#ocasion").value="Cumpleaños"; $("#fecha").value="14 de Febrero, 2026"; $("#dest").value="Valentina"; $("#rem").value="Tu persona favorita";
-  $("#mensaje").value="Hay flores que no necesitan temporada: florecen contigo cerca.\n\nGracias por la risa fácil y las conversaciones largas.\n\nQue este año te encuentre rodeada de luz.";
-  $("#cierre").value="Gracias por ser parte de cada primavera.";
-  $("#c-tit").value="Tarde de prueba"; $("#c-art").value="SoundHelix"; $("#c-url").value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3";
-  $("#det").value="Vale por una cena a la luz de las velas."; $("#det-n").value="Válido todo el año";
-  $("#fotos").innerHTML="";
-  [["img/photo-1.png","Primer capítulo","03.2025"],["img/photo-2.jpg","Una tarde cualquiera","05.2025"],["img/photo-3.jpg","Luz de domingo","06.2025"]].forEach(([url,pieDeFoto,fecha])=>filaFoto({url,pieDeFoto,fecha}));
-}
-function limpiar(){ document.querySelectorAll("input:not(#pin):not(#base),textarea").forEach(i=>i.value=""); $("#fotos").innerHTML=""; filaFoto(); $("#resultado").classList.remove("on") }
-$("#ejemplo").onclick=ejemplo; $("#limpiar").onclick=limpiar; filaFoto();
-
-/* codificación (JSON → deflate → base64url) */
-const b64u = u8 => btoa(String.fromCharCode(...u8)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-async function codificar(obj){
-  const raw = new TextEncoder().encode(JSON.stringify(obj));
-  if(window.CompressionStream){
-    const z = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer());
-    return "z."+b64u(z);
-  }
-  return "r."+b64u(raw);
-}
-
-function qrDe(texto){
-  if(typeof qrcode==="undefined"){ alert("No se pudo cargar la librería de QR (revisa tu conexión a internet)."); return null }
-  for(const nivel of ["M","L"]){ try{ const q=qrcode(0,nivel); q.addData(texto,"Byte"); q.make(); return q }catch(e){} }
-  return null;
-}
-
-async function generar(){
-  const dest=$("#dest").value.trim();
-  if(!dest||!$("#mensaje").value.trim()) return alert("Falta al menos el destinatario y el mensaje.");
-  const fotos=[...document.querySelectorAll(".foto-row")].map(r=>{const i=r.querySelectorAll("input");return{url:i[0].value.trim(),pieDeFoto:i[1].value.trim(),fecha:i[2].value.trim()}}).filter(f=>f.url);
-  const datos={
-    ocasion:$("#ocasion").value.trim(), destinatario:dest, remitente:$("#rem").value.trim(), fechaEspecial:$("#fecha").value.trim(),
-    mensaje:$("#mensaje").value.split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean), fotos,
-    cancion:{titulo:$("#c-tit").value.trim(),artista:$("#c-art").value.trim(),archivoAudioUrl:$("#c-url").value.trim()},
-    tema, detalleAdicional:$("#det").value.trim(), detalleNota:$("#det-n").value.trim(), cierre:$("#cierre").value.trim()
+/* ---- Recolectar datos del formulario ---- */
+function recolectar(){
+  const urls = $$(".fu"), pies = $$(".fp");
+  const fotos = urls.map((u,i)=>({src:u.value.trim(), pie:pies[i].value.trim()})).filter(f=>f.src);
+  const d = {
+    tema, remitente:$("#rem").value.trim(), destinatario:$("#dest").value.trim(),
+    fechaContador:$("#fecha").value, fotos,
+    carta:$("#carta").value.split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean),
+    fotoFinal:$("#ffinal").value.trim(),
+    cancion:{url:$("#c-url").value.trim(), titulo:$("#c-tit").value.trim(), artista:$("#c-art").value.trim()}
   };
+  [["fraseContador","#fcont"],["tituloCarta","#tcarta"],["firma","#firma"],["fraseFinal","#frase"],["pieFinal","#pie"],["detalle","#det"],["detalleNota","#det-n"]]
+    .forEach(([k,s])=>{ const v=$(s).value.trim(); if(v) d[k]=v; });
+  return d;
+}
+/* ---- Llenar el formulario desde datos ---- */
+function llenar(d){
+  if(TEMAS[d.tema]){ tema = d.tema; aplicarTema(); }
+  $("#rem").value=d.remitente||""; $("#dest").value=d.destinatario||""; $("#fecha").value=(d.fechaContador||"").slice(0,16);
+  $("#fcont").value=d.fraseContador||""; $("#tcarta").value=d.tituloCarta||""; $("#carta").value=(d.carta||[]).join("\n\n"); $("#firma").value=d.firma||"";
+  const urls=$$(".fu"), pies=$$(".fp"); urls.forEach((u,i)=>{ u.value=d.fotos?.[i]?.src||""; pies[i].value=d.fotos?.[i]?.pie||""; });
+  $("#ffinal").value=d.fotoFinal||""; $("#frase").value=d.fraseFinal||""; $("#pie").value=d.pieFinal||"";
+  $("#c-url").value=d.cancion?.url||""; $("#c-tit").value=d.cancion?.titulo||""; $("#c-art").value=d.cancion?.artista||"";
+  $("#det").value=d.detalle||""; $("#det-n").value=d.detalleNota||"";
+}
+$("#ejemplo").onclick=()=>llenar({
+  tema, remitente:"Carlos", destinatario:"Valentina", fechaContador:"2022-02-14T20:30",
+  fotos:[{src:"img/photo-1.png",pie:"Nuestro comienzo"},{src:"img/photo-2.jpg",pie:"Cada día contigo"},{src:"img/photo-3.jpg",pie:"Mi lugar favorito"}],
+  carta:["Hay flores que no necesitan temporada: florecen contigo cerca.","Gracias por la risa fácil y las conversaciones largas.","Que este año te encuentre rodeada de luz."],
+  fotoFinal:"img/photo-5.png", cancion:{url:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",titulo:"Tarde de prueba",artista:"SoundHelix"},
+  detalle:"Vale por una cena a la luz de las velas.", detalleNota:"Válido todo el año"
+});
+$("#limpiar").onclick=()=>{ llenar({}); $("#resultado").classList.remove("on") };
+$("#btnImportar").onclick=async()=>{
+  const m=$("#importar").value.match(/[#&]d=([^&\s]+)/); if(!m) return alert("No encontré datos en ese enlace.");
+  try{ llenar(await decodificarDatos(m[1])); window.scrollTo({top:0,behavior:"smooth"}); }catch(e){ alert("El enlace no es válido.") }
+};
+
+/* ---- Generar ---- */
+function qrDe(texto){
+  if(typeof qrcode==="undefined"){ alert("No se pudo cargar la librería de QR (revisa tu conexión)."); return null }
+  for(const nivel of ["M","L"]){ try{ const q=qrcode(0,nivel); q.addData(texto,"Byte"); q.make(); return q }catch(e){} }
+  alert("Demasiados datos para un QR. Reduce el texto o usa URLs de fotos más cortas."); return null;
+}
+async function generar(){
+  const d=recolectar();
+  if(!d.destinatario||!d.carta.length) return alert("Falta al menos quién recibe y la carta.");
   const base=$("#base").value.trim().replace(/\/?$/,"/");
-  const url = base+"index.html#d="+await codificar(datos);
-  const q=qrDe(url);
-  if(!q) return typeof qrcode==="undefined"?0:alert("Demasiados datos para un QR. Reduce el texto o el número de fotos, o usa URLs más cortas.");
-  ultimo={url,q,dest};
-  $("#qrbox").innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});
-  $("#qrprint").innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});
-  $("#h-nombre").textContent="Para "+dest;
+  const url=base+"index.html#d="+await codificarDatos(d);
+  const q=qrDe(url); if(!q) return;
+  ultimo={url,q,dest:d.destinatario};
+  const svg=q.createSvgTag({cellSize:4,margin:0,scalable:true});
+  $("#qrbox").innerHTML=svg; $("#qrprint").innerHTML=svg;
+  $("#h-nombre").textContent=(TEMAS[tema].pareja&&d.remitente?d.remitente+" & ":"Para ")+d.destinatario;
   $("#link").textContent=url;
-  const n=url.length;
-  $("#info").textContent=`Enlace de ${n} caracteres · ${n>1800?"QR muy denso: imprímelo grande (mín. 4 cm) o acorta el contenido.":"densidad adecuada para imprimir."}`;
+  $("#info").textContent=`Enlace de ${url.length} caracteres · ${url.length>1800?"QR denso: imprímelo grande (mín. 4 cm) o acorta el contenido.":"densidad adecuada para imprimir."}`;
   $("#resultado").classList.add("on"); $("#resultado").scrollIntoView({behavior:"smooth"});
 }
 $("#gen").onclick=generar;
 
-/* descargas */
-function bajar(href,nombre){ const a=document.createElement("a"); a.href=href; a.download=nombre; a.click() }
-const slug=()=>"florisol-"+(ultimo.dest||"tarjeta").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-");
+/* ---- Descargas ---- */
+const bajar=(href,nombre)=>{ const a=document.createElement("a"); a.href=href; a.download=nombre; a.click() };
+const slug=()=>"tarjeta-"+(ultimo.dest||"regalo").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-");
 $("#png").onclick=()=>{ if(!ultimo) return;
   const q=ultimo.q,n=q.getModuleCount(),m=4,px=Math.max(8,Math.ceil(1400/(n+2*m))),c=document.createElement("canvas"); c.width=c.height=(n+2*m)*px;
   const x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,c.width,c.height); x.fillStyle="#000";
   for(let r=0;r<n;r++)for(let k=0;k<n;k++) if(q.isDark(r,k)) x.fillRect((k+m)*px,(r+m)*px,px,px);
   bajar(c.toDataURL("image/png"),slug()+".png") };
-$("#svg").onclick=()=>{ if(!ultimo) return; const s=ultimo.q.createSvgTag({cellSize:10,margin:40}); bajar(URL.createObjectURL(new Blob([s],{type:"image/svg+xml"})),slug()+".svg") };
+$("#svg").onclick=()=>{ if(!ultimo) return; bajar(URL.createObjectURL(new Blob([ultimo.q.createSvgTag({cellSize:10,margin:40})],{type:"image/svg+xml"})),slug()+".svg") };
 $("#imprimir").onclick=()=>window.print();
 $("#copiar").onclick=async()=>{ await navigator.clipboard.writeText(ultimo.url); $("#copiar").textContent="¡Copiado!"; setTimeout(()=>$("#copiar").textContent="Copiar enlace",1500) };
 $("#abrir").onclick=()=>window.open(ultimo.url,"_blank");
